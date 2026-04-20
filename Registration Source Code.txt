@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Background */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Compact Container */
+.container {
+    width: 90%;
+    max-width: 320px; /* 👈 reduced width */
+    background: #ffffff;
+    padding: 25px 20px; /* 👈 reduced padding */
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    margin-bottom: 18px;
+    color: #203a43;
+    font-size: 20px; /* 👈 smaller */
+}
+
+/* Input group */
+.input-group {
+    margin-bottom: 12px; /* 👈 tighter spacing */
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+/* Focus */
+.input-group input:focus {
+    border-color: #2c5364;
+    outline: none;
+    box-shadow: 0 0 4px rgba(44,83,100,0.3);
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 20px;
+    background: #2c5364;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #203a43;
+}
+
+/* Message */
+#message {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Extra small screens */
+@media (max-width: 360px) {
+    .container {
+        max-width: 280px;
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Create Account</h1>
+
+    <div class="input-group">
+        <input type="text" id="name" placeholder="Full Name">
+    </div>
+
+    <div class="input-group">
+        <input type="email" id="email" placeholder="Email Address">
+    </div>
+
+    <div class="input-group">
+        <input type="password" id="password" placeholder="Password">
+    </div>
+
+    <div class="input-group">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password">
+    </div>
+
+    <button onclick="register()">Register</button>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+
+function register() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const message = document.getElementById("message");
+
+    if (!name || !email || !password || !confirmPassword) {
+        message.textContent = "⚠ Fill all fields";
+        message.style.color = "red";
+        return;
+    }
+
+    const emailField = document.getElementById("email");
+    if (!emailField.checkValidity()) {
+        message.textContent = "⚠ Invalid email";
+        message.style.color = "red";
+        return;
+    }
+
+    if (password.length < 6) {
+        message.textContent = "⚠ Min 6 characters";
+        message.style.color = "red";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        message.textContent = "⚠ Passwords not match";
+        message.style.color = "red";
+        return;
+    }
+
+    message.textContent = "✅ Registered!";
+    message.style.color = "green";
+}
+
+</script>
+
+</body>
+</html>
